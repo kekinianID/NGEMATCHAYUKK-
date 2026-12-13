@@ -582,7 +582,7 @@
 
     .modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 530px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface-solid);
@@ -662,14 +662,14 @@
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
       font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       color: var(--muted);
     }
 
@@ -689,7 +689,7 @@
       border-color: var(--accent);
     }
 
-    /* Payment Selector & QRIS Box */
+    /* Payment Selector & Panels */
     .payment-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -716,18 +716,22 @@
       color: var(--accent);
     }
 
-    .qris-panel {
+    .pay-panel {
       display: none;
       margin-top: 12px;
       background: var(--surface-elevated);
-      border: 1px solid rgba(74, 222, 128, 0.3);
+      border: 1px solid rgba(74, 222, 128, 0.25);
       border-radius: var(--radius-md);
-      padding: 16px;
-      text-align: center;
+      padding: 15px;
     }
 
-    .qris-panel.visible {
+    .pay-panel.visible {
       display: block;
+    }
+
+    /* QRIS Panel */
+    .qris-center {
+      text-align: center;
     }
 
     .qris-badge {
@@ -735,7 +739,7 @@
       background: #ffffff;
       color: #0b110e;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       letter-spacing: 0.08em;
       padding: 3px 10px;
       border-radius: 6px;
@@ -755,8 +759,8 @@
     }
 
     .qris-frame {
-      width: 184px;
-      height: 184px;
+      width: 176px;
+      height: 176px;
       margin: 0 auto 10px;
       padding: 10px;
       background: #ffffff;
@@ -779,9 +783,131 @@
       margin-bottom: 6px;
     }
 
-    .qris-note {
+    .pay-note {
       font-size: 0.78rem;
       color: var(--muted);
+    }
+
+    /* Cash Panel */
+    .cash-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .cash-preset-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cash-preset-btn:hover,
+    .cash-preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .change-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 17, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    .change-value {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .change-value.kurang {
+      color: var(--danger);
+    }
+
+    /* Bank Transfer Panel */
+    .bank-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bank-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .bank-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .rek-card {
+      background: rgba(11, 17, 14, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .rek-bank-label {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .rek-number {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin: 2px 0;
+    }
+
+    .rek-holder {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #05210e;
     }
 
     .modal-footer-actions {
@@ -813,6 +939,10 @@
       .search-box {
         flex: 1 1 100%;
       }
+
+      .cash-presets {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
@@ -841,7 +971,7 @@
       <div>
         <span class="hero-tag" id="heroTag">Katalog Resmi &amp; Order Instan</span>
         <h1 id="heroJudul">Racikan Segar Setiap Hari, Pesan Langsung Tanpa Antre</h1>
-        <p id="heroDeskripsi">Pilih menu favoritmu di katalog, atur jumlah pesanan, lalu kirim detail order otomatis ke WhatsApp kami untuk diproses cepat.</p>
+        <p id="heroDeskripsi">Pilih menu favoritmu di katalog, atur jumlah pesanan, pilih metode pembayaran, lalu kirim detail order otomatis ke WhatsApp kami.</p>
         <div class="hero-actions">
           <a href="#katalog" class="btn-primary">Lihat Menu</a>
           <a href="#" id="heroWaDirect" target="_blank" rel="noopener noreferrer" class="btn-secondary">Chat Admin WA</a>
@@ -859,15 +989,15 @@
         <div class="highlight-item">
           <div class="highlight-icon">2</div>
           <div>
-            <div class="highlight-title">Rekap &amp; Metode Bayar</div>
-            <div class="highlight-desc">Pilih QRIS, Tunai, atau Transfer dengan nominal jelas.</div>
+            <div class="highlight-title">QRIS, Tunai &amp; Transfer Bank</div>
+            <div class="highlight-desc">Hitung kembalian tunai atau salin rekening bank otomatis.</div>
           </div>
         </div>
         <div class="highlight-item">
           <div class="highlight-icon">3</div>
           <div>
             <div class="highlight-title">Kirim ke WhatsApp</div>
-            <div class="highlight-desc">Tinggal klik kirim untuk konfirmasi pesanan.</div>
+            <div class="highlight-desc">Format pesanan &amp; pembayaran tersusun rapi.</div>
           </div>
         </div>
       </div>
@@ -906,7 +1036,7 @@
       </div>
       <div class="info-card">
         <h3>Pembayaran &amp; Pesanan</h3>
-        <p>Mendukung pembayaran QRIS, tunai, maupun transfer bank dengan konfirmasi cepat via WhatsApp.</p>
+        <p>Mendukung pembayaran QRIS, uang tunai (dengan hitung kembalian), dan transfer bank.</p>
         <button type="button" class="btn-primary" onclick="bukaModalKeranjang()">Cek Keranjang Pesanan</button>
       </div>
     </section>
@@ -954,17 +1084,55 @@
           <label>Metode Pembayaran</label>
           <div class="payment-options" id="paymentOptions">
             <button type="button" class="pay-chip active" data-pay="QRIS" onclick="pilihPembayaran('QRIS')">QRIS</button>
-            <button type="button" class="pay-chip" data-pay="Tunai" onclick="pilihPembayaran('Tunai')">Tunai</button>
-            <button type="button" class="pay-chip" data-pay="Transfer Bank" onclick="pilihPembayaran('Transfer Bank')">Transfer</button>
+            <button type="button" class="pay-chip" data-pay="Tunai" onclick="pilihPembayaran('Tunai')">Tunai (Cash)</button>
+            <button type="button" class="pay-chip" data-pay="Transfer Bank" onclick="pilihPembayaran('Transfer Bank')">Transfer Bank</button>
           </div>
 
-          <div class="qris-panel visible" id="qrisPanel">
-            <span class="qris-badge">QRIS PAYMENT</span>
-            <div class="qris-merchant" id="qrisMerchantName">Kedai Matcha &amp; Kopi Nusantara</div>
-            <div class="qris-nmid" id="qrisNmidText">NMID: ID1026000123456</div>
-            <div class="qris-frame" id="qrisFrame"></div>
-            <div class="qris-amount" id="qrisNominalText">Nominal: Rp 0</div>
-            <div class="qris-note">Scan kode QR di atas menggunakan mobile banking atau e-wallet, lalu lampirkan bukti bayar di chat WhatsApp.</div>
+          <!-- Panel 1: QRIS -->
+          <div class="pay-panel visible" id="panelQRIS">
+            <div class="qris-center">
+              <span class="qris-badge">QRIS PAYMENT</span>
+              <div class="qris-merchant" id="qrisMerchantName">KEDAI MATCHA &amp; KOPI NUSANTARA</div>
+              <div class="qris-nmid" id="qrisNmidText">NMID: ID1026000123456</div>
+              <div class="qris-frame" id="qrisFrame"></div>
+              <div class="qris-amount" id="qrisNominalText">Nominal: Rp 0</div>
+              <div class="pay-note">Scan kode QR di atas dengan aplikasi bank atau e-wallet, lalu kirim bukti bayar di chat WhatsApp.</div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Tunai / Cash -->
+          <div class="pay-panel" id="panelTunai">
+            <label style="margin-bottom: 6px;">Pilihan Nominal Uang Tunai</label>
+            <div class="cash-presets" id="cashPresets"></div>
+            <input
+              type="number"
+              id="uangTunaiInput"
+              class="form-control"
+              min="0"
+              step="500"
+              placeholder="Atau ketik nominal uang cash (Rp)"
+              oninput="hitungKembalian()"
+            />
+            <div class="change-box">
+              <span>Perkiraan Kembalian</span>
+              <span class="change-value" id="kembalianText">Rp 0</span>
+            </div>
+            <div class="pay-note" style="margin-top: 8px;">Pilih "Uang Pas" atau nominal pecahan agar penjual menyiapkan kembalian.</div>
+          </div>
+
+          <!-- Panel 3: Transfer Bank -->
+          <div class="pay-panel" id="panelTransfer">
+            <label style="margin-bottom: 6px;">Pilih Bank Tujuan</label>
+            <div class="bank-list" id="bankList"></div>
+            <div class="rek-card">
+              <div>
+                <div class="rek-bank-label" id="rekBankName">BANK BCA</div>
+                <div class="rek-number" id="rekNumberText">1234567890</div>
+                <div class="rek-holder" id="rekHolderText">a.n. Ahmad Faiz</div>
+              </div>
+              <button type="button" class="copy-btn" onclick="salinRekening()">Salin No. Rek</button>
+            </div>
+            <div class="pay-note">Transfer sesuai total pesanan, lalu kirim bukti transfer di chat WhatsApp.</div>
           </div>
         </div>
 
@@ -983,24 +1151,30 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI TOKO, QRIS & MENU (Edit bagian ini saat kustomisasi klien)
+    // KONFIGURASI TOKO, NOMOR WA, QRIS, BANK & MENU
     // =========================================================================
     const CONFIG_TOKO = {
       namaToko: "Kedai Matcha & Kopi Nusantara",
       inisialLogo: "MK",
       tagline: "Racikan Segar Setiap Hari, Pesan Langsung Tanpa Antre",
-      deskripsiHero: "Pilih menu favoritmu di katalog, atur jumlah pesanan, lalu kirim detail order otomatis ke WhatsApp kami untuk diproses cepat.",
-      nomorWA: "0856-0490-1232", // Format internasional tanpa tanda + atau 0 di depan
+      deskripsiHero: "Pilih menu favoritmu di katalog, atur jumlah pesanan, pilih metode pembayaran, lalu kirim detail order otomatis ke WhatsApp kami.",
+      // Bisa tulis 0856... atau 62856... — sistem otomatis mengubah ke format 62856... untuk wa.me
+      nomorWA: "085604901232",
       alamat: "Jl. Raya Utama No. 12, Kecamatan Tembelang",
       linkMaps: "https://maps.google.com/?q=Tembelang",
       jamBuka: "10.00 - 22.00 WIB",
       qris: {
         merchantName: "KEDAI MATCHA & KOPI NUSANTARA",
         nmid: "ID1026000123456",
-        // Isi path/URL gambar QRIS asli toko jika sudah punya, misal: "assets/img/qris-toko.png"
-        // Jika dikosongkan, sistem akan menampilkan ilustrasi QR placeholder otomatis.
-        gambarQRIS: ""
+        gambarQRIS: "" // Isi path/URL gambar QRIS asli toko jika ada, misal: "assets/img/qris-toko.png"
       },
+      pecahanTunai: [20000, 50000, 100000],
+      rekeningBank: [
+        { kode: "BCA", namaBank: "Bank BCA", noRek: "1234567890", atasNama: "Kedai Nusantara" },
+        { kode: "BRI", namaBank: "Bank BRI", noRek: "098765432101234", atasNama: "Kedai Nusantara" },
+        { kode: "MANDIRI", namaBank: "Bank Mandiri", noRek: "1440098765432", atasNama: "Kedai Nusantara" },
+        { kode: "BNI", namaBank: "Bank BNI", noRek: "1122334455", atasNama: "Kedai Nusantara" }
+      ],
       kategori: ["Semua", "Best Seller", "Matcha", "Kopi", "Snack"],
       menu: [
         {
@@ -1069,13 +1243,28 @@
     // =========================================================================
     // STATE & UTILITAS
     // =========================================================================
-    const STORAGE_KEY = "katalog_umkm_cart_v1";
+    const STORAGE_KEY = "katalog_umkm_cart_v2";
     let kategoriAktif = "Semua";
     let metodeBayarAktif = "QRIS";
+    let uangTunaiDipilih = 0;
+    let modeUangPas = false;
+    let bankAktifIndex = 0;
     let keranjang = muatKeranjang();
 
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    }
+
+    // Mengubah format nomor HP Indonesia (08xx / +628xx / 8xx) menjadi 628xx untuk wa.me
+    function normalisasiNomorWA(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) {
+        digits = "62" + digits.slice(1);
+      } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
+      }
+      return digits;
     }
 
     function muatKeranjang() {
@@ -1096,7 +1285,7 @@
     }
 
     // =========================================================================
-    // INISIALISASI PROFIL TOKO & QRIS
+    // INISIALISASI PROFIL TOKO, QRIS, TUNAI & BANK
     // =========================================================================
     function renderQRCodeVisual() {
       const frame = document.getElementById("qrisFrame");
@@ -1105,7 +1294,6 @@
         return;
       }
 
-      // Ilustrasi QR matriks SVG ringan sebagai placeholder saat gambar QRIS belum diisi
       const cells = [
         [1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1],
         [1,0,0,0,0,0,1,0,0,1,1,0,1,0,0,0,0,0,1],
@@ -1138,10 +1326,111 @@
       });
 
       frame.innerHTML = `
-        <svg viewBox="0 0 152 152" width="160" height="160" role="img" aria-label="Contoh Kode QRIS">
+        <svg viewBox="0 0 152 152" width="154" height="154" role="img" aria-label="Contoh Kode QRIS">
           ${rects}
         </svg>
       `;
+    }
+
+    function renderPresetTunai() {
+      const container = document.getElementById("cashPresets");
+      const { totalHarga } = hitungRingkasan();
+      const daftarNominal = CONFIG_TOKO.pecahanTunai || [20000, 50000, 100000];
+
+      let html = `<button type="button" class="cash-preset-btn ${modeUangPas ? "active" : ""}" onclick="setUangPas()">Uang Pas</button>`;
+      html += daftarNominal
+        .map((nom) => {
+          const aktif = !modeUangPas && uangTunaiDipilih === nom;
+          return `<button type="button" class="cash-preset-btn ${aktif ? "active" : ""}" onclick="setNominalTunai(${nom})">${nom / 1000}rb</button>`;
+        })
+        .join("");
+
+      container.innerHTML = html;
+      if (modeUangPas) {
+        uangTunaiDipilih = totalHarga;
+        document.getElementById("uangTunaiInput").value = totalHarga || "";
+      }
+      hitungKembalian();
+    }
+
+    function setUangPas() {
+      const { totalHarga } = hitungRingkasan();
+      modeUangPas = true;
+      uangTunaiDipilih = totalHarga;
+      document.getElementById("uangTunaiInput").value = totalHarga || "";
+      renderPresetTunai();
+    }
+
+    function setNominalTunai(nominal) {
+      modeUangPas = false;
+      uangTunaiDipilih = nominal;
+      document.getElementById("uangTunaiInput").value = nominal;
+      renderPresetTunai();
+    }
+
+    function hitungKembalian() {
+      const { totalHarga } = hitungRingkasan();
+      const inputEl = document.getElementById("uangTunaiInput");
+      const bayar = Number(inputEl.value || 0);
+      uangTunaiDipilih = bayar;
+
+      const elKembalian = document.getElementById("kembalianText");
+      elKembalian.classList.remove("kurang");
+
+      if (totalHarga <= 0) {
+        elKembalian.textContent = "Rp 0";
+        return;
+      }
+
+      if (bayar === 0) {
+        elKembalian.textContent = "Pilih / isi nominal";
+        return;
+      }
+
+      if (bayar < totalHarga) {
+        elKembalian.textContent = `Kurang ${formatRupiah(totalHarga - bayar)}`;
+        elKembalian.classList.add("kurang");
+        return;
+      }
+
+      elKembalian.textContent = formatRupiah(bayar - totalHarga);
+    }
+
+    function renderPilihanBank() {
+      const container = document.getElementById("bankList");
+      const banks = CONFIG_TOKO.rekeningBank || [];
+      if (banks.length === 0) {
+        container.innerHTML = "";
+        return;
+      }
+
+      container.innerHTML = banks
+        .map((b, idx) => {
+          const aktif = idx === bankAktifIndex ? "active" : "";
+          return `<button type="button" class="bank-chip ${aktif}" onclick="pilihBank(${idx})">${b.kode}</button>`;
+        })
+        .join("");
+
+      const dipilih = banks[bankAktifIndex] || banks[0];
+      document.getElementById("rekBankName").textContent = dipilih.namaBank.toUpperCase();
+      document.getElementById("rekNumberText").textContent = dipilih.noRek;
+      document.getElementById("rekHolderText").textContent = `a.n. ${dipilih.atasNama}`;
+    }
+
+    function pilihBank(idx) {
+      bankAktifIndex = idx;
+      renderPilihanBank();
+    }
+
+    function salinRekening() {
+      const banks = CONFIG_TOKO.rekeningBank || [];
+      const dipilih = banks[bankAktifIndex];
+      if (!dipilih) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(dipilih.noRek).catch(() => {});
+      }
+      alert(`Nomor rekening ${dipilih.namaBank} (${dipilih.noRek}) siap disalin/digunakan.`);
     }
 
     function initProfilToko() {
@@ -1160,9 +1449,12 @@
       document.getElementById("qrisMerchantName").textContent = merchant;
       document.getElementById("qrisNmidText").textContent = nmid;
       renderQRCodeVisual();
+      renderPresetTunai();
+      renderPilihanBank();
 
+      const waClean = normalisasiNomorWA(CONFIG_TOKO.nomorWA);
       const salamAwal = encodeURIComponent(`Halo ${CONFIG_TOKO.namaToko}, saya ingin bertanya mengenai menu.`);
-      document.getElementById("heroWaDirect").href = `https://wa.me/${CONFIG_TOKO.nomorWA}?text=${salamAwal}`;
+      document.getElementById("heroWaDirect").href = `https://wa.me/${waClean}?text=${salamAwal}`;
     }
 
     // =========================================================================
@@ -1252,7 +1544,7 @@
     }
 
     // =========================================================================
-    // LOGIKA KERANJANG, PEMBAYARAN QRIS & CHECKOUT WHATSAPP
+    // LOGIKA KERANJANG, PEMBAYARAN & CHECKOUT WHATSAPP
     // =========================================================================
     function ubahQty(idMenu, delta) {
       const sekarang = keranjang[idMenu] || 0;
@@ -1297,6 +1589,12 @@
       document.getElementById("floatingItems").textContent = `${totalItem} item dipilih`;
       document.getElementById("qrisNominalText").textContent = `Nominal: ${formatRupiah(totalHarga)}`;
 
+      if (modeUangPas) {
+        uangTunaiDipilih = totalHarga;
+        document.getElementById("uangTunaiInput").value = totalHarga || "";
+      }
+      hitungKembalian();
+
       const bar = document.getElementById("floatingBar");
       if (totalItem > 0) {
         bar.classList.add("visible");
@@ -1311,12 +1609,9 @@
         btn.classList.toggle("active", btn.dataset.pay === metode);
       });
 
-      const qrisPanel = document.getElementById("qrisPanel");
-      if (metode === "QRIS") {
-        qrisPanel.classList.add("visible");
-      } else {
-        qrisPanel.classList.remove("visible");
-      }
+      document.getElementById("panelQRIS").classList.toggle("visible", metode === "QRIS");
+      document.getElementById("panelTunai").classList.toggle("visible", metode === "Tunai");
+      document.getElementById("panelTransfer").classList.toggle("visible", metode === "Transfer Bank");
     }
 
     function bukaModalKeranjang() {
@@ -1375,9 +1670,29 @@
         return;
       }
 
+      const waClean = normalisasiNomorWA(CONFIG_TOKO.nomorWA);
+      if (!waClean) {
+        alert("Nomor WhatsApp toko belum diisi dengan benar.");
+        return;
+      }
+
       const nama = document.getElementById("namaPemesan").value.trim();
       const metode = document.getElementById("metodeAmbil").value;
       const catatan = document.getElementById("catatanOrder").value.trim();
+
+      let infoPembayaran = `Pembayaran: ${metodeBayarAktif}`;
+      if (metodeBayarAktif === "Tunai") {
+        const bayar = Number(document.getElementById("uangTunaiInput").value || 0);
+        if (bayar > 0) {
+          const kembalian = Math.max(0, bayar - totalHarga);
+          infoPembayaran += ` (Uang: ${formatRupiah(bayar)} | Kembalian: ${formatRupiah(kembalian)})`;
+        }
+      } else if (metodeBayarAktif === "Transfer Bank") {
+        const bank = (CONFIG_TOKO.rekeningBank || [])[bankAktifIndex];
+        if (bank) {
+          infoPembayaran += ` ke ${bank.namaBank} (${bank.noRek} a.n. ${bank.atasNama})`;
+        }
+      }
 
       const daftarTeks = rincian
         .map((item, idx) => `${idx + 1}. ${item.nama} (${item.qty}x) — ${formatRupiah(item.subtotal)}`)
@@ -1391,13 +1706,13 @@
         `*Total: ${formatRupiah(totalHarga)}*`,
         `Nama: ${nama}`,
         `Metode: ${metode}`,
-        `Pembayaran: ${metodeBayarAktif}`,
+        infoPembayaran,
         catatan ? `Catatan/Alamat: ${catatan}` : null
       ]
         .filter((line) => line !== null)
         .join("\n");
 
-      const urlWA = `https://wa.me/${CONFIG_TOKO.nomorWA}?text=${encodeURIComponent(pesan)}`;
+      const urlWA = `https://wa.me/${waClean}?text=${encodeURIComponent(pesan)}`;
       window.open(urlWA, "_blank", "noopener,noreferrer");
     }
 
