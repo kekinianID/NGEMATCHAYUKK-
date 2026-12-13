@@ -930,126 +930,6 @@
       color: var(--muted);
     }
 
-    /* Animasi Ucapan Terima Kasih Saat Kembali Membuka Web */
-    .thanks-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 11, 9, 0.82);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 80;
-    }
-
-    .thanks-overlay.show {
-      display: flex;
-      animation: fadeInOverlay 0.25s ease forwards;
-    }
-
-    .thanks-card {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(155deg, rgba(25, 44, 34, 0.96), rgba(14, 25, 20, 0.98));
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      border-radius: var(--radius-lg);
-      padding: 30px 24px 22px;
-      text-align: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
-      transform: scale(0.86) translateY(14px);
-      opacity: 0;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .thanks-overlay.show .thanks-card {
-      animation: popUpCard 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .thanks-badge-ring {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      border: 2px solid var(--accent);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-size: 2rem;
-      font-weight: 800;
-      animation: pulseRing 1.6s ease-in-out infinite;
-    }
-
-    .thanks-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.38;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .thanks-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .thanks-progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .thanks-progress-bar {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--accent), #2dd4bf);
-      transform-origin: left;
-    }
-
-    .thanks-overlay.show .thanks-progress-bar {
-      animation: shrinkBar 4.5s linear forwards;
-    }
-
-    @keyframes fadeInOverlay {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes popUpCard {
-      0% {
-        opacity: 0;
-        transform: scale(0.84) translateY(16px);
-      }
-      70% {
-        opacity: 1;
-        transform: scale(1.03) translateY(-2px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    @keyframes pulseRing {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35);
-      }
-      50% {
-        box-shadow: 0 0 0 12px rgba(74, 222, 128, 0);
-      }
-    }
-
-    @keyframes shrinkBar {
-      from { transform: scaleX(1); }
-      to { transform: scaleX(0); }
-    }
-
     @media (max-width: 780px) {
       .hero {
         grid-template-columns: 1fr;
@@ -1269,19 +1149,6 @@
     </div>
   </div>
 
-  <!-- Overlay Animasi Ucapan Terima Kasih (Muncul Saat Membuka Web Kembali Setelah Order WA) -->
-  <div class="thanks-overlay" id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
-    <div class="thanks-card">
-      <div class="thanks-badge-ring">✓</div>
-      <h2 class="thanks-title" id="thanksTitle">Terimakasih telah berbelanja, di tunggu ya untuk pesanannya</h2>
-      <p class="thanks-sub">Pesanan kamu sebelumnya sudah tercatat ke WhatsApp. Silakan lanjutkan aktivitas atau pilih menu lainnya.</p>
-      <button type="button" class="btn-primary" onclick="tutupUcapanTerimaKasih()">Selesai</button>
-      <div class="thanks-progress-track">
-        <div class="thanks-progress-bar" id="thanksProgressBar"></div>
-      </div>
-    </div>
-  </div>
-
   <script>
     // =========================================================================
     // KONFIGURASI TOKO, NOMOR WA, QRIS, BANK & MENU
@@ -1376,14 +1243,12 @@
     // STATE & UTILITAS
     // =========================================================================
     const STORAGE_KEY = "katalog_umkm_cart_v2";
-    const PENDING_THANKS_KEY = "katalog_umkm_pending_thanks_v1";
     let kategoriAktif = "Semua";
     let metodeBayarAktif = "QRIS";
     let uangTunaiDipilih = 0;
     let modeUangPas = false;
     let bankAktifIndex = 0;
     let keranjang = muatKeranjang();
-    let timerUcapan = null;
 
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -1412,26 +1277,6 @@
     function simpanKeranjang() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(keranjang));
-      } catch {
-        // Abaikan jika storage diblokir browser
-      }
-    }
-
-    function tandaiPendingUcapan() {
-      try {
-        localStorage.setItem(PENDING_THANKS_KEY, "1");
-      } catch {
-        // Abaikan jika storage diblokir browser
-      }
-    }
-
-    function cekDanTampilkanUcapanSaatBukaWeb() {
-      try {
-        const adaPending = localStorage.getItem(PENDING_THANKS_KEY);
-        if (adaPending === "1") {
-          localStorage.removeItem(PENDING_THANKS_KEY);
-          tampilkanUcapanTerimaKasih();
-        }
       } catch {
         // Abaikan jika storage diblokir browser
       }
@@ -1789,28 +1634,6 @@
       renderDaftarModal();
     }
 
-    function tampilkanUcapanTerimaKasih() {
-      const overlay = document.getElementById("thanksOverlay");
-      const bar = document.getElementById("thanksProgressBar");
-
-      clearTimeout(timerUcapan);
-      overlay.classList.remove("show");
-      void overlay.offsetWidth;
-      bar.style.animation = "none";
-      void bar.offsetWidth;
-      bar.style.animation = "";
-      overlay.classList.add("show");
-
-      timerUcapan = setTimeout(() => {
-        tutupUcapanTerimaKasih();
-      }, 4500);
-    }
-
-    function tutupUcapanTerimaKasih() {
-      clearTimeout(timerUcapan);
-      document.getElementById("thanksOverlay").classList.remove("show");
-    }
-
     function renderDaftarModal() {
       const { totalHarga, rincian } = hitungRingkasan();
       const listEl = document.getElementById("cartItemsList");
@@ -1893,8 +1716,6 @@
 
       const urlWA = `https://wa.me/${waClean}?text=${encodeURIComponent(pesan)}`;
 
-      // Simpan tanda bahwa order WA baru dilakukan agar ucapan muncul saat web dibuka kembali
-      tandaiPendingUcapan();
       kosongkanKeranjang();
       tutupModalKeranjang();
       window.open(urlWA, "_blank", "noopener,noreferrer");
@@ -1907,18 +1728,11 @@
       }
     });
 
-    document.getElementById("thanksOverlay").addEventListener("click", (e) => {
-      if (e.target.id === "thanksOverlay") {
-        tutupUcapanTerimaKasih();
-      }
-    });
-
     // Jalankan saat halaman dimuat
     initProfilToko();
     renderKategori();
     renderMenu();
     updateRingkasanKeranjang();
-    cekDanTampilkanUcapanSaatBukaWeb();
   </script>
 </body>
 </html>
