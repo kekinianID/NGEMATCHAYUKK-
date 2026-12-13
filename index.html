@@ -930,7 +930,7 @@
       color: var(--muted);
     }
 
-    /* Animasi Ucapan Terima Kasih */
+    /* Animasi Ucapan Terima Kasih Saat Kembali Membuka Web */
     .thanks-overlay {
       position: fixed;
       inset: 0;
@@ -1013,7 +1013,7 @@
     }
 
     .thanks-overlay.show .thanks-progress-bar {
-      animation: shrinkBar 4s linear forwards;
+      animation: shrinkBar 4.5s linear forwards;
     }
 
     @keyframes fadeInOverlay {
@@ -1269,12 +1269,12 @@
     </div>
   </div>
 
-  <!-- Overlay Animasi Ucapan Terima Kasih -->
+  <!-- Overlay Animasi Ucapan Terima Kasih (Muncul Saat Membuka Web Kembali Setelah Order WA) -->
   <div class="thanks-overlay" id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
     <div class="thanks-card">
       <div class="thanks-badge-ring">✓</div>
       <h2 class="thanks-title" id="thanksTitle">Terimakasih telah berbelanja, di tunggu ya untuk pesanannya</h2>
-      <p class="thanks-sub">Keranjang sudah dikosongkan dan detail pesanan telah diarahkan ke WhatsApp.</p>
+      <p class="thanks-sub">Pesanan kamu sebelumnya sudah tercatat ke WhatsApp. Silakan lanjutkan aktivitas atau pilih menu lainnya.</p>
       <button type="button" class="btn-primary" onclick="tutupUcapanTerimaKasih()">Selesai</button>
       <div class="thanks-progress-track">
         <div class="thanks-progress-bar" id="thanksProgressBar"></div>
@@ -1376,6 +1376,7 @@
     // STATE & UTILITAS
     // =========================================================================
     const STORAGE_KEY = "katalog_umkm_cart_v2";
+    const PENDING_THANKS_KEY = "katalog_umkm_pending_thanks_v1";
     let kategoriAktif = "Semua";
     let metodeBayarAktif = "QRIS";
     let uangTunaiDipilih = 0;
@@ -1411,6 +1412,26 @@
     function simpanKeranjang() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(keranjang));
+      } catch {
+        // Abaikan jika storage diblokir browser
+      }
+    }
+
+    function tandaiPendingUcapan() {
+      try {
+        localStorage.setItem(PENDING_THANKS_KEY, "1");
+      } catch {
+        // Abaikan jika storage diblokir browser
+      }
+    }
+
+    function cekDanTampilkanUcapanSaatBukaWeb() {
+      try {
+        const adaPending = localStorage.getItem(PENDING_THANKS_KEY);
+        if (adaPending === "1") {
+          localStorage.removeItem(PENDING_THANKS_KEY);
+          tampilkanUcapanTerimaKasih();
+        }
       } catch {
         // Abaikan jika storage diblokir browser
       }
@@ -1676,7 +1697,7 @@
     }
 
     // =========================================================================
-    // LOGIKA KERANJANG, PEMBAYARAN, ANIMASI UCAPAN & CHECKOUT WHATSAPP
+    // LOGIKA KERANJANG, PEMBAYARAN & CHECKOUT WHATSAPP
     // =========================================================================
     function ubahQty(idMenu, delta) {
       const sekarang = keranjang[idMenu] || 0;
@@ -1774,7 +1795,7 @@
 
       clearTimeout(timerUcapan);
       overlay.classList.remove("show");
-      void overlay.offsetWidth; // Reset animasi bar & card
+      void overlay.offsetWidth;
       bar.style.animation = "none";
       void bar.offsetWidth;
       bar.style.animation = "";
@@ -1782,7 +1803,7 @@
 
       timerUcapan = setTimeout(() => {
         tutupUcapanTerimaKasih();
-      }, 4000);
+      }, 4500);
     }
 
     function tutupUcapanTerimaKasih() {
@@ -1871,11 +1892,12 @@
         .join("\n");
 
       const urlWA = `https://wa.me/${waClean}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, "_blank", "noopener,noreferrer");
 
+      // Simpan tanda bahwa order WA baru dilakukan agar ucapan muncul saat web dibuka kembali
+      tandaiPendingUcapan();
       kosongkanKeranjang();
       tutupModalKeranjang();
-      tampilkanUcapanTerimaKasih();
+      window.open(urlWA, "_blank", "noopener,noreferrer");
     }
 
     // Tutup modal saat klik area gelap di luar kotak
@@ -1896,6 +1918,7 @@
     renderKategori();
     renderMenu();
     updateRingkasanKeranjang();
+    cekDanTampilkanUcapanSaatBukaWeb();
   </script>
 </body>
 </html>
