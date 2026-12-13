@@ -689,6 +689,101 @@
       border-color: var(--accent);
     }
 
+    /* Payment Selector & QRIS Box */
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pay-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .pay-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .qris-panel {
+      display: none;
+      margin-top: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .qris-panel.visible {
+      display: block;
+    }
+
+    .qris-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: #0b110e;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .qris-merchant {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .qris-nmid {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .qris-frame {
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 10px;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qris-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qris-amount {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .qris-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .modal-footer-actions {
       display: flex;
       gap: 10px;
@@ -764,8 +859,8 @@
         <div class="highlight-item">
           <div class="highlight-icon">2</div>
           <div>
-            <div class="highlight-title">Rekap Otomatis</div>
-            <div class="highlight-desc">Total harga dan format pesan tersusun rapi.</div>
+            <div class="highlight-title">Rekap &amp; Metode Bayar</div>
+            <div class="highlight-desc">Pilih QRIS, Tunai, atau Transfer dengan nominal jelas.</div>
           </div>
         </div>
         <div class="highlight-item">
@@ -810,8 +905,8 @@
         <p style="font-size: 0.82rem;">Pesanan masuk 30 menit sebelum tutup akan diutamakan untuk *take away*.</p>
       </div>
       <div class="info-card">
-        <h3>Layanan Pesanan</h3>
-        <p>Melayani pembelian langsung di tempat (*take away*) dan pengantaran lokal sesuai area jangkauan.</p>
+        <h3>Pembayaran &amp; Pesanan</h3>
+        <p>Mendukung pembayaran QRIS, tunai, maupun transfer bank dengan konfirmasi cepat via WhatsApp.</p>
         <button type="button" class="btn-primary" onclick="bukaModalKeranjang()">Cek Keranjang Pesanan</button>
       </div>
     </section>
@@ -856,6 +951,24 @@
         </div>
 
         <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <div class="payment-options" id="paymentOptions">
+            <button type="button" class="pay-chip active" data-pay="QRIS" onclick="pilihPembayaran('QRIS')">QRIS</button>
+            <button type="button" class="pay-chip" data-pay="Tunai" onclick="pilihPembayaran('Tunai')">Tunai</button>
+            <button type="button" class="pay-chip" data-pay="Transfer Bank" onclick="pilihPembayaran('Transfer Bank')">Transfer</button>
+          </div>
+
+          <div class="qris-panel visible" id="qrisPanel">
+            <span class="qris-badge">QRIS PAYMENT</span>
+            <div class="qris-merchant" id="qrisMerchantName">Kedai Matcha &amp; Kopi Nusantara</div>
+            <div class="qris-nmid" id="qrisNmidText">NMID: ID1026000123456</div>
+            <div class="qris-frame" id="qrisFrame"></div>
+            <div class="qris-amount" id="qrisNominalText">Nominal: Rp 0</div>
+            <div class="qris-note">Scan kode QR di atas menggunakan mobile banking atau e-wallet, lalu lampirkan bukti bayar di chat WhatsApp.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
           <label for="catatanOrder">Alamat / Catatan Tambahan</label>
           <input type="text" id="catatanOrder" class="form-control" placeholder="Contoh: Es sedikit, atau alamat lengkap jika delivery" />
         </div>
@@ -870,17 +983,24 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI TOKO & MENU (Edit bagian ini saat kustomisasi untuk klien)
+    // KONFIGURASI TOKO, QRIS & MENU (Edit bagian ini saat kustomisasi klien)
     // =========================================================================
     const CONFIG_TOKO = {
       namaToko: "Kedai Matcha & Kopi Nusantara",
       inisialLogo: "MK",
       tagline: "Racikan Segar Setiap Hari, Pesan Langsung Tanpa Antre",
       deskripsiHero: "Pilih menu favoritmu di katalog, atur jumlah pesanan, lalu kirim detail order otomatis ke WhatsApp kami untuk diproses cepat.",
-      nomorWA: "085604901232", // Format internasional tanpa tanda + atau spasi
+      nomorWA: "0856-0490-1232", // Format internasional tanpa tanda + atau 0 di depan
       alamat: "Jl. Raya Utama No. 12, Kecamatan Tembelang",
       linkMaps: "https://maps.google.com/?q=Tembelang",
       jamBuka: "10.00 - 22.00 WIB",
+      qris: {
+        merchantName: "KEDAI MATCHA & KOPI NUSANTARA",
+        nmid: "ID1026000123456",
+        // Isi path/URL gambar QRIS asli toko jika sudah punya, misal: "assets/img/qris-toko.png"
+        // Jika dikosongkan, sistem akan menampilkan ilustrasi QR placeholder otomatis.
+        gambarQRIS: ""
+      },
       kategori: ["Semua", "Best Seller", "Matcha", "Kopi", "Snack"],
       menu: [
         {
@@ -891,7 +1011,7 @@
           harga: 22000,
           deskripsi: "Pure matcha pilihan dengan susu segar creamy, seimbang manis dan umami.",
           emoji: "🍵",
-          gambar: "" // Isi path gambar jika ada, misal: "assets/img/matcha-latte.jpg"
+          gambar: ""
         },
         {
           id: "m2",
@@ -951,6 +1071,7 @@
     // =========================================================================
     const STORAGE_KEY = "katalog_umkm_cart_v1";
     let kategoriAktif = "Semua";
+    let metodeBayarAktif = "QRIS";
     let keranjang = muatKeranjang();
 
     function formatRupiah(angka) {
@@ -975,8 +1096,54 @@
     }
 
     // =========================================================================
-    // INISIALISASI PROFIL TOKO
+    // INISIALISASI PROFIL TOKO & QRIS
     // =========================================================================
+    function renderQRCodeVisual() {
+      const frame = document.getElementById("qrisFrame");
+      if (CONFIG_TOKO.qris && CONFIG_TOKO.qris.gambarQRIS) {
+        frame.innerHTML = `<img src="${CONFIG_TOKO.qris.gambarQRIS}" alt="Kode QRIS ${CONFIG_TOKO.qris.merchantName}" />`;
+        return;
+      }
+
+      // Ilustrasi QR matriks SVG ringan sebagai placeholder saat gambar QRIS belum diisi
+      const cells = [
+        [1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1],
+        [1,0,0,0,0,0,1,0,0,1,1,0,1,0,0,0,0,0,1],
+        [1,0,1,1,1,0,1,0,1,1,0,0,1,0,1,1,1,0,1],
+        [1,0,1,1,1,0,1,0,0,1,1,0,1,0,1,1,1,0,1],
+        [1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1],
+        [1,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,1],
+        [1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1],
+        [0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0],
+        [1,1,0,1,1,0,1,1,0,1,0,1,1,0,1,0,1,1,0],
+        [0,1,1,0,1,1,0,0,1,0,1,1,0,1,0,1,0,0,1],
+        [1,0,1,1,0,1,1,1,0,1,1,0,1,1,1,0,1,1,0],
+        [0,0,0,0,0,0,0,0,1,0,1,1,0,0,1,1,0,1,1],
+        [1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,0,1,0,0],
+        [1,0,0,0,0,0,1,0,0,1,1,0,0,1,1,1,0,1,1],
+        [1,0,1,1,1,0,1,0,1,0,1,1,1,0,0,1,1,0,1],
+        [1,0,1,1,1,0,1,0,1,1,0,0,1,1,1,0,1,1,0],
+        [1,0,1,1,1,0,1,0,0,1,1,1,0,1,0,1,0,0,1],
+        [1,0,0,0,0,0,1,0,1,0,1,0,1,0,1,1,1,0,1],
+        [1,1,1,1,1,1,1,0,1,1,0,1,1,1,0,1,0,1,1]
+      ];
+
+      let rects = "";
+      cells.forEach((row, rIdx) => {
+        row.forEach((val, cIdx) => {
+          if (val === 1) {
+            rects += `<rect x="${cIdx * 8}" y="${rIdx * 8}" width="7" height="7" rx="1.2" fill="#0b110e" />`;
+          }
+        });
+      });
+
+      frame.innerHTML = `
+        <svg viewBox="0 0 152 152" width="160" height="160" role="img" aria-label="Contoh Kode QRIS">
+          ${rects}
+        </svg>
+      `;
+    }
+
     function initProfilToko() {
       document.title = `${CONFIG_TOKO.namaToko} — Katalog & Order WA`;
       document.getElementById("navLogo").textContent = CONFIG_TOKO.inisialLogo;
@@ -987,6 +1154,12 @@
       document.getElementById("infoAlamat").textContent = CONFIG_TOKO.alamat;
       document.getElementById("infoMapsLink").href = CONFIG_TOKO.linkMaps;
       document.getElementById("infoJamDetail").textContent = `Setiap Hari: ${CONFIG_TOKO.jamBuka}`;
+
+      const merchant = CONFIG_TOKO.qris?.merchantName || CONFIG_TOKO.namaToko;
+      const nmid = CONFIG_TOKO.qris?.nmid ? `NMID: ${CONFIG_TOKO.qris.nmid}` : "Scan QRIS Resmi Toko";
+      document.getElementById("qrisMerchantName").textContent = merchant;
+      document.getElementById("qrisNmidText").textContent = nmid;
+      renderQRCodeVisual();
 
       const salamAwal = encodeURIComponent(`Halo ${CONFIG_TOKO.namaToko}, saya ingin bertanya mengenai menu.`);
       document.getElementById("heroWaDirect").href = `https://wa.me/${CONFIG_TOKO.nomorWA}?text=${salamAwal}`;
@@ -1079,7 +1252,7 @@
     }
 
     // =========================================================================
-    // LOGIKA KERANJANG & CHECKOUT WHATSAPP
+    // LOGIKA KERANJANG, PEMBAYARAN QRIS & CHECKOUT WHATSAPP
     // =========================================================================
     function ubahQty(idMenu, delta) {
       const sekarang = keranjang[idMenu] || 0;
@@ -1122,6 +1295,7 @@
       document.getElementById("navCartCount").textContent = totalItem;
       document.getElementById("floatingTotal").textContent = `Total: ${formatRupiah(totalHarga)}`;
       document.getElementById("floatingItems").textContent = `${totalItem} item dipilih`;
+      document.getElementById("qrisNominalText").textContent = `Nominal: ${formatRupiah(totalHarga)}`;
 
       const bar = document.getElementById("floatingBar");
       if (totalItem > 0) {
@@ -1131,8 +1305,23 @@
       }
     }
 
+    function pilihPembayaran(metode) {
+      metodeBayarAktif = metode;
+      document.querySelectorAll("#paymentOptions .pay-chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.pay === metode);
+      });
+
+      const qrisPanel = document.getElementById("qrisPanel");
+      if (metode === "QRIS") {
+        qrisPanel.classList.add("visible");
+      } else {
+        qrisPanel.classList.remove("visible");
+      }
+    }
+
     function bukaModalKeranjang() {
       renderDaftarModal();
+      updateRingkasanKeranjang();
       document.getElementById("cartModal").classList.add("open");
     }
 
@@ -1202,6 +1391,7 @@
         `*Total: ${formatRupiah(totalHarga)}*`,
         `Nama: ${nama}`,
         `Metode: ${metode}`,
+        `Pembayaran: ${metodeBayarAktif}`,
         catatan ? `Catatan/Alamat: ${catatan}` : null
       ]
         .filter((line) => line !== null)
